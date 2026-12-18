@@ -46,3 +46,17 @@ test("computeStats measures text length", () => {
   assert.equal(stats.textLength.min, 12);
   assert.equal(stats.textLength.max, 13);
 });
+
+test("empty input yields zeroed stats", () => {
+  const stats = computeStats("");
+  assert.equal(stats.records, 0);
+  assert.equal(stats.labelField, null);
+  assert.deepEqual(stats.labels, []);
+  assert.equal(stats.textLength, null);
+});
+
+test("blank lines are ignored", () => {
+  const { rows, skipped } = parseJsonl("\n\n  \n");
+  assert.equal(rows.length, 0);
+  assert.equal(skipped, 0);
+});
